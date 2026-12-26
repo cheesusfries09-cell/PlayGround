@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Pixelbound</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-gem">◆</span><span>PIXELBOUND</span></div>
+      <div class="resources">
+        <div class="resource"><span class="coin">●</span><b id="gold">2,450</b></div>
+        <div class="resource"><span class="crystal">◆</span><b id="gems">180</b></div>
+      </div>
+    </header>
+
+    <section class="stage">
+      <aside class="left-panel panel">
+        <div class="panel-title"><span>FLOOR <b id="floorNum">8</b></span><span class="biome">CRYPT</span></div>
+        <div class="map" id="map" aria-label="Floor map"></div>
+        <div class="party-row">
+          <div class="party-label">PARTY</div>
+          <div class="party" id="party"></div>
+        </div>
+      </aside>
+
+      <section class="battle-panel panel">
+        <div class="battle-head">
+          <div><span class="enemy-name" id="enemyName">BONE KNIGHT</span><span class="level-tag">LV. <b id="enemyLv">9</b></span></div>
+          <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button>
+        </div>
+        <div class="battlefield" id="battlefield">
+          <div class="backdrop"></div>
+          <div class="enemy-wrap" id="enemyWrap">
+            <div class="shadow enemy-shadow"></div>
+            <div class="sprite enemy-sprite" id="enemySprite"><span class="enemy-head"></span><span class="enemy-body"></span><span class="enemy-sword"></span></div>
+            <div class="enemy-hp"><span id="enemyHpBar"></span></div>
+          </div>
+          <div class="heroes" id="heroes"></div>
+          <div class="damage-layer" id="damageLayer"></div>
+        </div>
+        <div class="battle-log" id="battleLog">Choose a skill to begin the battle.</div>
+        <div class="skill-row" id="skillRow"></div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="panel-title"><span>SUMMON GATE</span><span class="rate">3.5% SSR</span></div>
+        <div class="banner">
+          <div class="banner-stars">✦ <b>3× RATE</b> ✦</div>
+          <div class="banner-art">
+            <div class="banner-hero"></div>
+            <div class="banner-copy"><small>LIMITED HERO</small><strong>VOID<br/>WITCH</strong></div>
+          </div>
+          <div class="banner-footer"><span>4th banner</span><b id="pity">0 / 80</b></div>
+        </div>
+        <div class="pull-buttons">
+          <button class="pull-btn single" id="pullOne"><span>PULL ×1</span><small><b>◆</b> 100</small></button>
+          <button class="pull-btn ten" id="pullTen"><span>PULL ×10</span><small><b>◆</b> 900</small></button>
+        </div>
+        <button class="inventory-btn" id="inventoryBtn">ROSTER <span id="rosterCount">1</span></button>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="pullModal" aria-hidden="true">
+    <div class="pull-screen">
+      <button class="modal-close" id="closePull">×</button>
+      <div class="reveal-head" id="revealHead">SUMMON RESULT</div>
+      <div class="cards" id="cards"></div>
+      <button class="skip-btn" id="skipPull">CONTINUE</button>
+    </div>
+  </div>
+
+  <div class="modal" id="rosterModal" aria-hidden="true">
+    <div class="roster-screen">
+      <div class="roster-head"><b>YOUR HEROES</b><button class="modal-close" id="closeRoster">×</button></div>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
